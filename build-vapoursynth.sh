@@ -42,6 +42,11 @@ sudo apt install --no-install-recommends -y \
   libboost-dev libboost-system-dev libboost-filesystem-dev \
   libvulkan1 vulkan-validationlayers cython3
 
+# automake-Absturz umgehen, falls nötig (siehe automake-nothreads.sh)
+# Work around the automake crash if needed (see automake-nothreads.sh)
+. "$TOP/automake-nothreads.sh"
+setup_automake_nothreads
+
 mkdir -p build && cd build
 
 # NASM

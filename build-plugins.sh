@@ -19,6 +19,7 @@ set -euo pipefail
 s_begin=$(date "+%s")
 
 . ./config.txt
+. ./automake-nothreads.sh
 export CFLAGS="-pipe -O3 -fno-strict-aliasing -Wno-deprecated-declarations"
 export CXXFLAGS="$CFLAGS"
 
@@ -205,6 +206,7 @@ fi
 main() {
   check_dependencies
   install_system_packages
+  setup_automake_nothreads
   create_build_directory
   install_nasm
   install_zig
