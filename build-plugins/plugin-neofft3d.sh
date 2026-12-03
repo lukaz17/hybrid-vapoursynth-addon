@@ -26,15 +26,9 @@ cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release
 # Build
 ninja -j$(nproc)
 
-# Determine Git version manually for the Release folder
-VERSION=$(git describe --tags --always --first-parent | tr -d '\n')r0
-RELEASE_DIR=../Release_$VERSION
-mkdir -p "$RELEASE_DIR"
-
 # Copy the compiled library
 LIB=$(find . -name "libneo-fft3d.so" -type f | head -n1)
-cp "$LIB" "$RELEASE_DIR/"
-strip "$RELEASE_DIR/libneo-fft3d.so"
+strip_copy "$LIB"
 
 # Cleanup
 cd ../..

@@ -32,5 +32,24 @@ Adding Vapoursynth and plugins to Hybrid
 6. reboot your system.
 (`vspipe --version` should now work without having to enter the export calls)
 7. make the build-plugins.sh executable `chmod +x build-plugins.sh` and run it (this will take quite a while).
+   `./build-plugins.sh mvtools` builds only one plugin. The build logs are written to `logs/`.
 
 Now Hybrid will be able to use Vapoursynth.
+
+## Pinned plugin versions (`plugins.lock`)
+
+Plugin repositories keep moving: many of them switched in 2026 to Python-wheel builds that need VapourSynth R74+, a newer meson or FFmpeg 8, and then fail to build here.
+So every source the plugin scripts download is pinned in `plugins.lock`, one line per source:
+
+```
+https://github.com/dubhater/vapoursynth-mvtools  bdf389fc0e1ec4d260d3372aafb92f31f43a0bf8  # a commit
+https://github.com/vapoursynth/bestsource        R16                                       # or a tag / branch
+http://www.avisynth.nl/users/vcmohan/vcm/vcm_src.7z  sha256:aa608f...                     # downloaded files
+```
+
+* `./build-plugins.sh` checks out exactly the pinned tag or commit (and the submodules that commit references) and verifies the checksum of downloaded files.
+* A source without a pin (e.g. a newly added plugin) is built from upstream HEAD and, if the plugin builds, its commit is appended to `plugins.lock`.
+* `./build-plugins.sh --update [plugin]` ignores the pins, builds from upstream HEAD and writes the new commits of the plugins that built successfully into `plugins.lock`. Plugins that fail keep their old pin, so updating is safe to try.
+* To pin by hand, edit the line (full commit ids are best, since tags can move).
+
+Inside a plugin script, use `ghdl`/`mkgh`/`retry_git_clone` for git sources and `fetch_file` for downloads, so the lock applies to them.

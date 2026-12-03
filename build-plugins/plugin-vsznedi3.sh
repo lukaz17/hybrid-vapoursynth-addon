@@ -21,8 +21,7 @@ install_nnedi3_weights() {
   fi
 }
 
-ghc sekrit-twc/znedi3 .
-git submodule update --init
+ghdl sekrit-twc/znedi3
 build vsznedi3
 install_nnedi3_weights
 

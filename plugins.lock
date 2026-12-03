@@ -1,0 +1,180 @@
+# Pinned plugin sources (see README.md), one per line:
+#   <git-url>   <tag | branch | commit>
+#   <file-url>  sha256:<checksum>
+#
+# Tested with VapourSynth R73, FFmpeg 8.0.1, meson 1.3.2, GCC 13 and LLVM 18/20
+# on Ubuntu 24.04. Only bestsource, d2vsource, ffms2, subtext and vslsmashsource
+# link FFmpeg.
+
+# plugin-addgrain
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-AddGrain  01d8bf41a6330648a5a74c9501baf71667371c40
+# plugin-akarin: v1.3.0+ need VapourSynth R74
+https://github.com/Jaded-Encoding-Thaumaturgy/akarin-vapoursynth-plugin  v1.2.0
+# plugin-assrender
+https://github.com/AmusementClub/assrender  f50bd4fbef73ace85e2e961e145906f8a03f1beb
+# plugin-awarpsharp2
+https://github.com/dubhater/vapoursynth-awarpsharp2  886d4b73ff1406e3be171bc141ff02c68addd774
+# plugin-bestsource: R18+ need VapourSynth R74 (vs.get_include()) and FFmpeg >= 8.0
+https://github.com/vapoursynth/bestsource  R17
+# plugin-bifrost: the next commit needs VapourSynth R74
+https://github.com/dubhater/vapoursynth-bifrost  04f03f75f1fb0894c4dd19315728b226ff7f54de  # 2026-07-10
+# plugin-bilateral
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-Bilateral  5c246c08914661fa2711eba5b7e8ca383bf0b717
+# plugin-bm3d: r10+ need VapourSynth R74, r11+ meson 1.6
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-BM3D  9fe21659e5d736a5e5315588e488fd9749681d40  # 2026-04-20, after r9
+# plugin-bore
+https://github.com/OpusGang/bore  465c29383a198aa3b6bfe692a58d7daee9389c23
+# plugin-bwdif: r5+ need VapourSynth R74; the commits between do not build
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-Bwdif  r4.1
+# plugin-cas: r3 needs the R74 "vapoursynth" command; the commits between do not build
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-CAS  r2
+# plugin-ccd
+https://github.com/End-of-Eternity/vs-ccd  4256058f08786cdac9585e803c75453a18a7878e
+# plugin-cnr2
+https://github.com/dubhater/vapoursynth-cnr2  1f2c901396b35b2876a3771d5f462c60b1933ce3
+# plugin-ctmf
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-CTMF  073eccda90db402269e8796cc51fd29a3c7fcde5
+# plugin-d2vsource: v1.4+ need VapourSynth R74; v1.3 itself lacks the FFmpeg 8 fix
+https://github.com/dwbuiten/d2vsource  9ab728fb9ec9db26e63ed85ead053bd3349e62bd  # 2025-09-09, after v1.3
+# plugin-dctfilter: r3.0+ need VapourSynth R74
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-DCTFilter  48ac55728c7fec3db94af4fa9ac627854e4f73af  # 2026-04-19, after r2.1
+# plugin-deblock: r8+ need VapourSynth R74
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-Deblock  r7.1
+# plugin-deblockpp7
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-DeblockPP7  533c7e44d27f1556cb948665edf00b7ef73aeb02
+# plugin-decross: the next commit needs VapourSynth R74
+https://github.com/dubhater/vapoursynth-decross  973d122b78775d1c2dd8a627ba752575f089a3e7  # 2026-07-26, after v1
+# plugin-dedot: v2+ need VapourSynth R74
+https://github.com/dubhater/vapoursynth-dedot  v1
+# plugin-degrainmedian
+https://github.com/dubhater/vapoursynth-degrainmedian  0704888a65b2738a93bf57cb02e4c69cb9c6b2ff
+# plugin-depan
+https://www.dropbox.com/s/d72bougsis2se58/vapoursynth-depan-1.tar.gz  sha256:bca09707018b2011e6300900006d71b21b2290c4bd8ba34b27c844d6ff03b6d6
+# plugin-descale
+https://github.com/Irrational-Encoding-Wizardry/vapoursynth-descale  8c53f5d1297dee286e5a854ae5731103614a0583
+# plugin-dfttest
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-DFTTest  bc5e0186a7f309556f20a8e9502f2238e39179b8
+# plugin-dotkill: built from src/dotkill1.cpp without meson (meson needs R74)
+https://github.com/myrsloik/DotKill  R4
+# plugin-dpid
+https://github.com/WolframRhodium/VapourSynth-dpid  89cc7a717213bb4cceb73297a13b3a98ec5dadfc
+# plugin-edgefixer
+https://github.com/sekrit-twc/EdgeFixer  96aaa3855e2f406aacf05fbf9b944574bcade583
+# plugin-eedi2
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-EEDI2  36be83af2be47e31f92a33e56697e6d2bf866cec
+# plugin-eedi3m: r9+ need VapourSynth R74
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-EEDI3  70034e197c3e40a26fc119194ab55dde491fee55  # 2026-04-06, after r8
+# plugin-f3kdb
+https://github.com/SAPikachu/flash3kyuu_deband  c03f5a48de30a4d78f6222958818906e15d8b439
+# plugin-ffms2: r2415 needs FFmpeg >= 7.1
+https://codeberg.org/StvG/ffms2  r2415
+# plugin-fft3dfilter
+https://github.com/AmusementClub/VapourSynth-FFT3DFilter  e1058717e066ef7390575a17f0c884a80189abf2
+# plugin-fillborders: v3+ need VapourSynth R74
+https://github.com/dubhater/vapoursynth-fillborders  215a2a87be51495c5fad4b4cab1bdd8f5a0aaf7f  # 2024-08-18, after v2
+# plugin-fixtelecinedfades
+https://github.com/IFeelBloated/Fix-Telecined-Fades  e70d7fb759cf0109c8ed74a446c94124aa6b1201
+# plugin-fluxsmooth
+https://github.com/dubhater/vapoursynth-fluxsmooth  f1c22a4f53aa04d3f1922381dbe96ed68a91f995
+# plugin-fmtconv
+https://github.com/EleonoreMizo/fmtconv  77f26b9a101bf883868a0401f2e89140f4323579
+# plugin-frfun7
+https://github.com/dubhater/vapoursynth-frfun7  2f0b961d7b26244e477465c2cf3c4c93156d2b10
+# plugin-grayworld
+https://github.com/Asd-g/AviSynthPlus-grayworld  ae243cd2cb3f34c216a668f360cff0fae967dc77
+# plugin-hqdn3d
+https://github.com/Hinterwaeldlers/vapoursynth-hqdn3d  eb820cb23f7dc47eb67ea95def8a09ab69251d30
+# plugin-imwri: ImageMagick is installed system-wide by this script
+https://github.com/ImageMagick/ImageMagick  e9fc4264232f1443d2742f9a7b4a6d596cdbf300  # 7.1.2-37 beta, built 2026-12-03
+https://github.com/vapoursynth/vs-imwri  da17f01b9581a78ee5b54edf5b6f47d5f8e3d2f5
+# plugin-it
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-IT  6fc9be84571cd0cc1a48ad12be8bb19985cd9cfb
+# plugin-knlmeanscl
+https://github.com/Khanattila/KNLMeansCL  ca424fa91d1e16ec011f7db9c3ba0d1e76ed7850
+# plugin-lghost
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-LGhost  13c388f2bd08bfb59060b383ad0be30cd5a29989
+# plugin-minideen
+https://github.com/dubhater/vapoursynth-minideen  8b915c5134352adc19539560ab5debbbcdbe0ea1
+# plugin-miscfilters
+https://github.com/vapoursynth/vs-miscfilters-obsolete  07e0589a381f7deb3bf533bb459a94482bccc5c7
+# plugin-msmoosh
+https://github.com/dubhater/vapoursynth-msmoosh  e5a7221e0bcf99dcee026e5f2b8585c8daca5638
+# plugin-mvtools: v25+ are built for PyPI / VapourSynth R74
+https://github.com/dubhater/vapoursynth-mvtools  e516e90f9618a20c2dc06be05935d2abbb5f691b  # 2024-09-06, v24 + fixes
+# plugin-neo-vague-denoiser
+https://github.com/HomeOfAviSynthPlusEvolution/neo_Vague_Denoiser  86323e71e77e7a43e7294c5b42ff33c802309635
+# plugin-neof3kdb
+https://github.com/HomeOfAviSynthPlusEvolution/neo_f3kdb  939e6fabbe69303a3fbf0ee7d776df4b2381acca
+# plugin-neofft3d
+https://github.com/HomeOfAviSynthPlusEvolution/neo_FFT3D  r14
+# plugin-nnedi3
+https://github.com/dubhater/vapoursynth-nnedi3  82993ff21cf569776fc1a7e5bb60235c00bbeea3
+# plugin-nnedi3cl
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-NNEDI3CL  eb2a810c0b7dfdd3ad908a1bdc07d6daab64eb57
+# plugin-readmpls: r6+ need VapourSynth R74 and meson 1.6
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-ReadMpls  r5
+# plugin-reduceflicker
+https://github.com/AmusementClub/ReduceFlicker  e37d9b2126e9e4e36d994bc0980eb5540d2523cb
+# plugin-removedirt
+https://github.com/pinterf/RemoveDirt  91faf7aa3a432e7a3b58a703af228b6edd0e7d91
+# plugin-removegrain
+https://github.com/vapoursynth/vs-removegrain  89ca38a6971e371bdce2778291393258daa5f03b
+# plugin-retinex
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-Retinex  6bfbdd429159c85075dc4b08e0ac4e706470916b
+# plugin-rife
+https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan  c3ec6aabc07c8fa37a4f58d7fed9e2ad1fc1b13f
+# plugin-sangnom: r43+ need VapourSynth R74
+https://github.com/dubhater/vapoursynth-sangnom  r42
+# plugin-smoothuv
+https://github.com/dubhater/vapoursynth-smoothuv  30a2851b4573802b7684fd20ec2cec05ab49925f
+# plugin-sneedif: R4.0+ need VapourSynth R74 and meson 1.10
+https://github.com/Jaded-Encoding-Thaumaturgy/vapoursynth-SNEEDIF  7396f595ac5916bd4cdd83ff50339de1a8bb707b  # 2026-04-08, after R3
+# plugin-ssiq
+https://github.com/dubhater/vapoursynth-ssiq  30b3a4743d69bb5c8a939670759a973f4b4a3bea
+# plugin-subtext: R6+ need VapourSynth R74; R5 itself lacks the FFmpeg 8 fix
+https://github.com/vapoursynth/subtext  d03b9131aacd2f541be6440dca728773fe8a53e3  # 2025-08-27, after R5
+# plugin-svpflow
+https://www.svp-team.com/files/gpl/svpflow-4.3.0.168.zip  sha256:fd42a06e3528f278cc846e5027d0e9506bdcb47259afbf99d861e72c2328fd8e
+# plugin-tcanny
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-TCanny  14ac2ceeb59afc7089974d0ae233fe8d0ea183c8
+# plugin-tdeintmod
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-TDeintMod  044e057b5fcc2f880441f6fce1da1e66cf5f7303
+# plugin-tedgemask
+https://github.com/dubhater/vapoursynth-tedgemask  6481d98ae13ee17b6143b5f10af337a3df8a8fbc
+# plugin-templinearapproximate
+https://bitbucket.org/mystery_keeper/templinearapproximate-vapoursynth  604688db3e184d7393614cc3599f485412f231f3
+# plugin-temporalmedian
+https://github.com/dubhater/vapoursynth-temporalmedian  10e2be3112a47ec713c21fffd3d635efc7fac680
+# plugin-temporalsoften
+https://github.com/dubhater/vapoursynth-temporalsoften  36a94c004d9e07db2f6a99130e6df9379930eb3c
+# plugin-temporalsoften2
+https://github.com/dubhater/vapoursynth-temporalsoften2  a133670676a311dde31b0eb1a771bbd94ffb1235
+# plugin-timecube
+https://github.com/sekrit-twc/timecube  867bb5506acb37d8b2ff75ac6b62d083077c68a6
+# plugin-tivtc: the next commit needs VapourSynth R74
+https://github.com/dubhater/vapoursynth-tivtc  2188a58429ed5ee385d18405c5d1d45ebbceb6ff  # 2026-07-10, after v2
+# plugin-tonemap
+https://github.com/ifb/vapoursynth-tonemap  5a037ae63ed64490c80d23c18c24ea68246cc222
+# plugin-ttempsmooth
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-TTempSmooth  f26e5c8eafdf882fee20ef411b183baf4860b0d3
+# plugin-vcmod: the avisynth.nl mirror serves the same file
+https://web.archive.org/web/20250901132204id_/http://www.avisynth.nl/users/vcmohan/vcm/vcm_src.7z  sha256:aa608fbbcd236aea686a4a0c284e16a669a8e29725949d96e8de03cf96f5013e
+# plugin-vfrtocfr
+https://github.com/Irrational-Encoding-Wizardry/Vapoursynth-VFRToCFR  d00a3743db70b928f3b0529d54f21aeae93d9db8
+# plugin-vinverse
+https://github.com/Asd-g/vinverse  8de84eea4c5618b1d7ad75742ba872e11f89c722
+# plugin-vivtc: R2+ need VapourSynth R74
+https://github.com/vapoursynth/vivtc  4ac661d78eaf8b5ab7c5dd2d05c81234fe9aaca8  # 2022-10-29, after R1
+# plugin-vsimagereader
+https://github.com/chikuzen/vsimagereader  7c7328dae5a0b99c79c1fc6a7282ee61f6532e51
+https://github.com/libjpeg-turbo/libjpeg-turbo  5b2e0e9269f1fff760d867be97b7ba5f79188227
+# plugin-vslsmashsource
+https://github.com/HomeOfAviSynthPlusEvolution/L-SMASH-Works  7e63c8400a252f4dbbeea80cc3bfec895abf12cf
+# plugin-vsrawsource
+https://github.com/chikuzen/vsrawsource  9eb5f63d6ca7f96bcf7e5c565ebd96797764944f
+# plugin-vsznedi3
+https://github.com/sekrit-twc/znedi3  696db243f1f85dd860972736fce31d02ba03a486
+# plugin-yadifmod
+https://github.com/HomeOfVapourSynthEvolution/VapourSynth-Yadifmod  2b45ada06411ddd882c98a84b91277907dcec829
+# plugin-zsmooth
+https://github.com/adworacz/zsmooth/releases/download/0.8/zsmooth-x86_64-linux-gnu.zip  sha256:b730d218bf34aa1d595c739ab85cd1c374a9837daf11dcdaafe43a2fa05311cf

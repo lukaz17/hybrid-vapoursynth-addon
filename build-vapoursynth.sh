@@ -87,7 +87,7 @@ make install-strip
 cd ..
 
 # NV Codec Headers
-git clone --depth 1 https://github.com/FFmpeg/nv-codec-headers
+git clone --depth 1 --branch n13.0.19.1 https://github.com/FFmpeg/nv-codec-headers
 make -C nv-codec-headers install PREFIX="$VSPREFIX"
 
 # FFmpeg

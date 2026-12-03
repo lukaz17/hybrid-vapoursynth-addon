@@ -19,7 +19,7 @@ if [[ "$CHOICE" == "2" ]]; then
     print_message "🔧 Kompiliere libzsmooth.so mit Zig..." \
                   "🔧 Compiling libzsmooth.so with Zig..."
     mkdir -p build && cd build
-    git clone https://github.com/adworacz/zsmooth.git
+    retry_git_clone https://github.com/adworacz/zsmooth zsmooth
     cd zsmooth
     zig build -j"$(nproc)" -Doptimize=ReleaseFast \
         -Dtarget=x86_64-linux-gnu.2.17 -Dcpu=x86_64_v3
@@ -31,7 +31,7 @@ else
     # ZIP Download
     print_message "⬇️ Lade libzsmooth.so aus ZIP..." \
                   "⬇️ Downloading libzsmooth.so from ZIP..."
-    wget -q https://github.com/adworacz/zsmooth/releases/download/0.8/zsmooth-x86_64-linux-gnu.zip
+    fetch_file zsmooth-x86_64-linux-gnu.zip https://github.com/adworacz/zsmooth/releases/download/0.8/zsmooth-x86_64-linux-gnu.zip
     unzip -q zsmooth-x86_64-linux-gnu.zip
     strip zig-out/lib/libzsmooth.so
     mv zig-out/lib/libzsmooth.so "$VSPREFIX/vsplugins/"

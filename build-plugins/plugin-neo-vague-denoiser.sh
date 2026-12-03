@@ -6,7 +6,7 @@
 #      https://github.com/HomeOfAviSynthPlusEvolution/neo_Vague_Denoiser         #
 ##################################################################################
 
-git clone https://github.com/HomeOfAviSynthPlusEvolution/neo_Vague_Denoiser
+retry_git_clone https://github.com/HomeOfAviSynthPlusEvolution/neo_Vague_Denoiser neo_Vague_Denoiser
 cd neo_Vague_Denoiser
 cmake . -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 make

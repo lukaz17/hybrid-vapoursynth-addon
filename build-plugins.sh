@@ -20,8 +20,14 @@ s_begin=$(date "+%s")
 
 . ./config.txt
 . ./automake-nothreads.sh
+. ./plugins-lock.sh
 export CFLAGS="-pipe -O3 -fno-strict-aliasing -Wno-deprecated-declarations"
 export CXXFLAGS="$CFLAGS"
+
+export PLUGINS_LOCK_FILE="$PWD/plugins.lock"
+export PLUGINS_LOCK_MODE="locked"
+
+LOG_DIR="$PWD/logs"
 
 # Funktion zur Ausgabe von Meldungen in der richtigen Sprache
 print_message() {
@@ -88,7 +94,10 @@ create_build_directory() {
   if [ -d build ]; then
     rm -rf build
   fi
-  mkdir -p build/logs || handle_error "Fehler beim Erstellen des Build-Verzeichnisses." "Error creating build directory."
+  mkdir -p build "$LOG_DIR" || handle_error "Fehler beim Erstellen des Build-Verzeichnisses." "Error creating build directory."
+  if [ -z "$specific_plugin" ]; then
+    rm -f "$LOG_DIR"/plugin-*.log
+  fi
   cd build || handle_error "Fehler beim Wechseln in das Build-Verzeichnis." "Error changing to build directory."
 }
 
@@ -140,8 +149,8 @@ build_plugins() {
   readarray -t plugins < <(find ../build-plugins -name 'plugin-*.sh' -exec basename {} .sh \; | sort)
   local count=${#plugins[@]}
   local n=0
-  local success=true
-  local failed_plugin=""
+  local failed_plugins=()
+  local resolved
 
   if [ -n "$specific_plugin" ]; then
     print_message "\nDas Plugin '$specific_plugin' wird gebaut:\n" "\nBuilding the plugin '$specific_plugin':\n"
@@ -170,38 +179,64 @@ build_plugins() {
     fi
 
     cat "../build-plugins/header.sh" "../build-plugins/${p}.sh" > build.sh
-    if bash ./build.sh > "logs/${p}.log" 2>&1; then
+    resolved="$PWD/${p}.resolved"
+    : > "$resolved"
+    if PLUGINS_LOCK_RESOLVED="$resolved" bash ./build.sh > "$LOG_DIR/${p}.log" 2>&1; then
       print_message "fertig" "done"
+      lock_merge "$resolved" "$p"
     else
-      print_message "fehlgeschlagen bei $p" "failed for $p"
-      success=false
-      failed_plugin="$p"
+      print_message "fehlgeschlagen bei $p (siehe logs/${p}.log)" "failed for $p (see logs/${p}.log)"
+      failed_plugins+=("$p")
     fi
 
-    if [ -d build ]; then
-      rm -rf build
-    fi
-    if [ -f build.sh ]; then
-      rm -f build.sh
-    fi
+    rm -rf build build.sh "$resolved"
   done
 
   unset vsprefix
 
-  if $success; then
+  if [ -n "$specific_plugin" ] && [ "$n" -eq 0 ]; then
+    handle_error "Unbekanntes Plugin '$specific_plugin' (kein build-plugins/${specific_plugin}.sh)." \
+                 "Unknown plugin '$specific_plugin' (no build-plugins/${specific_plugin}.sh)."
+  fi
+
+  if [ ${#failed_plugins[@]} -eq 0 ]; then
     if [ -n "$specific_plugin" ]; then
       print_message "\nDas Plugin '$specific_plugin' wurde erfolgreich erstellt." "The plugin '$specific_plugin' was built successfully."
     else
       print_message "\nAlle Plugins wurden erfolgreich erstellt." "All plugins were built successfully."
     fi
   else
-    print_message "\nDas Plugin '$failed_plugin' konnte nicht erstellt werden." "The plugin '$failed_plugin' failed to build."
+    print_message "\n${#failed_plugins[@]} Plugin(s) konnten nicht erstellt werden: ${failed_plugins[*]}" \
+                  "\n${#failed_plugins[@]} plugin(s) failed to build: ${failed_plugins[*]}"
+    print_message "Die Logs liegen in $LOG_DIR" "The logs are in $LOG_DIR"
   fi
 }
 
-if [ $# -gt 0 ]; then
-  specific_plugin="$1"
-fi
+usage() {
+  print_message \
+"Aufruf: $0 [--update] [PLUGIN]
+
+  PLUGIN     nur dieses Plugin bauen, z. B. mvtools oder plugin-mvtools
+  --update   die Pins in plugins.lock ignorieren, vom aktuellen Upstream-Stand
+             bauen und die neuen Stände der erfolgreich gebauten Plugins in
+             plugins.lock eintragen" \
+"Usage: $0 [--update] [PLUGIN]
+
+  PLUGIN     build only this plugin, e.g. mvtools or plugin-mvtools
+  --update   ignore the pins in plugins.lock, build from the current upstream
+             state and write the new state of every plugin that builds into
+             plugins.lock"
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -u|--update) PLUGINS_LOCK_MODE="update" ;;
+    -h|--help) usage; trap - EXIT; exit 0 ;;
+    -*) usage; trap - EXIT; exit 2 ;;
+    *) specific_plugin="$1" ;;
+  esac
+  shift
+done
 
 main() {
   check_dependencies
